@@ -1,661 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WINADDA Studio — Professional Photography, Videography, and Creative Studio Services. Book your session directly on WhatsApp." />
-  <title>WINADDA Studio | Photography, Videography & Creative Production</title>
-  <style>
-    :root {
-      --bg: #0f0f12;
-      --surface: #18181d;
-      --surface-light: #22222a;
-      --gold: #d4af37;
-      --gold-hover: #e6c555;
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --whatsapp: #25d366;
-      --whatsapp-hover: #1ebe5d;
-      --border: #2e2e38;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 15, 18, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--gold);
-    }
-
-    .brand span {
-      color: var(--text);
-      font-weight: 300;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    .btn-wa-sm {
-      background: var(--whatsapp);
-      color: #0b1f12;
-      font-weight: 700;
-      padding: 0.55rem 1.1rem;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      transition: background 0.2s, transform 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-wa-sm:hover {
-      background: var(--whatsapp-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Hero */
-    .hero {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 5.5rem 1.5rem 4.5rem;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--surface-light);
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 0.35rem 1rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-      font-weight: 700;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      max-width: 660px;
-      margin: 0 auto 2.25rem;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-
-    .cta-group {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--whatsapp);
-      color: #0b1f12;
-      font-weight: 700;
-      padding: 0.95rem 1.9rem;
-      border-radius: 50px;
-      font-size: 1.05rem;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .btn-whatsapp:hover {
-      background: var(--whatsapp-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.95rem 1.9rem;
-      border-radius: 50px;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 600;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      background: var(--surface);
-    }
-
-    /* Sections */
-    section {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 2.75rem;
-    }
-
-    .section-title h2 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title p {
-      color: var(--muted);
-    }
-
-    /* Grid Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      transition: border-color 0.2s;
-    }
-
-    .card:hover {
-      border-color: var(--gold);
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.6rem;
-      color: var(--gold);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .card-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--whatsapp);
-    }
-
-    /* About / Trust */
-    .about-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .stat {
-      background: var(--surface-light);
-      padding: 1.25rem;
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.6rem;
-      color: var(--gold);
-    }
-
-    .stat span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* Contact Info */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .contact-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .contact-item h4 {
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .contact-item p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: #0b0b0d;
-      padding: 2.5rem 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.9rem;
-      text-decoration: underline;
-    }
-
-    .footer-links button:hover {
-      color: var(--text);
-    }
-
-    /* Floating WhatsApp Button */
-    .floating-wa {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--whatsapp);
-      color: #0b1f12;
-      padding: 12px 18px;
-      border-radius: 50px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      z-index: 999;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .floating-wa:hover {
-      background: var(--whatsapp-hover);
-      transform: translateY(-3px);
-    }
-
-    /* Modal for Privacy & Terms */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 640px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 2rem;
-      position: relative;
-    }
-
-    .modal h3 {
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    .modal p, .modal li {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .modal ul {
-      padding-left: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.35rem 0.7rem;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    @media (max-width: 680px) {
-      nav {
-        display: none;
-      }
-      .floating-wa span {
-        display: none;
-      }
-      .floating-wa {
-        padding: 14px;
-      }
-    }
-  </style>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2GNCWL2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- Google Ads Tracking -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18657611850"></script>
-
-<script>
-window.dataLayer = window.dataLayer || [];
-
-function gtag() {
-    dataLayer.push(arguments);
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore play ideas with MARCO Toys. Ask about toy options, prices and availability directly on WhatsApp.">
+<title>MARCO Toys | Find their next favourite toy</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#183d36;--paper:#fff9ec;--red:#b23a29}
+body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+.wrap {width:min(1120px,90%);margin:auto}
+header, footer {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0}
+.brand {font:bold 30px/1 Georgia,serif;letter-spacing:-2px}
+.brand small {font:700 13px system-ui;letter-spacing:1px}
+a {color:inherit;text-underline-offset:4px}
+a:focus-visible {outline:3px solid #245fac;outline-offset:4px}
+.button {display:inline-block;background:var(--ink);color:white;border-radius:30px;padding:13px 22px;text-decoration:none;font-weight:700}
+.button:hover {background:#28594e}
+header {border-bottom:1px solid #c9c9af}
+.hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:60px 0}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:Georgia,serif}
+h1 {font-size:clamp(54px,6.6vw,92px);line-height:.99;letter-spacing:-.06em}
+h1 em {color:var(--red)}
+.hero p {max-width:39ch;margin:24px 0}
+.scene {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.35;background:#cce6dc;border-radius:48% 48% 14px 14px}
+.sun {position:absolute;background:#ffe3a0;width:23%;aspect-ratio:1;border-radius:50%;top:12%;right:16%}
+.hill {position:absolute;background:#8fb5a3;width:130%;height:50%;border-radius:50%;bottom:-15%;left:-30%;transform:rotate(8deg)}
+.track {position:absolute;background:#896346;height:3%;width:100%;bottom:17%;box-shadow:0 5px 0 #be9a70}
+.train {position:absolute;inset:20% 6% 18%;filter:drop-shadow(2px 5px 2px #46331c30)}
+.train i {position:absolute;display:block;box-shadow:inset -4px -5px 0 #0002;border-radius:7%}
+.cab {background:#db5942;left:4%;bottom:16%;width:27%;height:63%}
+.cab:before {content:"";position:absolute;inset:15% 20% 42%;border-radius:15%;background:#e6f2da}
+.roof {background:#234c42;left:1%;bottom:76%;width:33%;height:9%}
+.engine {background:#e8ad3c;left:30%;bottom:18%;width:28%;height:34%;border-radius:0 25% 6% 0!important}
+.stack {background:#366c61;left:46%;bottom:48%;width:8%;height:23%}
+.cart {background:#558a85;right:0;bottom:16%;width:37%;height:26%}
+.block {background:#db6241;right:15%;bottom:42%;width:17%;height:23%;transform:rotate(-9deg)}
+.ball {background:#f2c35a;right:1%;bottom:42%;width:16%;aspect-ratio:1;border-radius:50%!important}
+.wheel {position:absolute;bottom:0;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#eabd76 0 18%,#855537 20% 28%,#b68354 30% 59%,#795139 61%);left:7%}
+.w2 {left:38%}.w3 {left:64%}.w4 {left:84%}
+.collection {border-top:1px solid #c9c9af;padding:36px 0 52px}
+h2 {font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-.045em}
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.card {background:#f3dfaa;padding:25px;border-radius:18px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start}
+.card:nth-child(2){background:#f1cbb9}.card:nth-child(3){background:#d8e5dc}
+.card:hover u {text-decoration-thickness:2px}
+.icon {font-size:38px}
+h3 {font-size:26px;margin:12px 0 4px}
+.card u {font-weight:700;margin-top:auto;padding-top:20px}
+footer {border-top:1px solid #c9c9af;font-size:15px;flex-wrap:wrap}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:36px 0;gap:28px}.scene{width:100%;max-width:480px;justify-self:center}.cards{grid-template-columns:1fr}.card{padding:20px}.brand{font-size:25px}header a{font-size:15px}}
+.whatsapp-float {
+  position:fixed;z-index:10;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));
+  display:grid;place-items:center;width:56px;height:56px;border-radius:50%;
+  background:#128c50;color:white;box-shadow:0 4px 14px #143b3038
 }
-
-gtag('js', new Date());
-gtag('config', 'AW-18657611850');
-</script>
+.whatsapp-float:hover {background:#087540}
+.whatsapp-float:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+footer {padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+</style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">WINADDA <span>STUDIO</span></a>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn-wa-sm" href="https://wa.me/916205625070?text=Hello%20WINADDA%20Studio%20I%20Want%20to%20Know%20more.." target="_blank" rel="noopener"
-      onclick="if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-            'send_to': 'AW-18657611850/1uTDCIOgyNcdEMqg0sBF',
-            'value': 1.0,
-            'currency': 'INR'
-        });
-    }">
-        WhatsApp Us
-      </a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <main>
-    <div class="hero">
-      <div class="badge">Creative Photography & Production</div>
-      <h1>Timeless Visuals Crafted by <span>WINADDA Studio</span></h1>
-      <p>
-        From weddings and editorial portraits to commercial brand shoots and cinematic films, we deliver crisp, high-resolution storytelling tailored to your vision. Transparent pricing, fast delivery, and direct booking via WhatsApp.
-      </p>
-      <div class="cta-group">
-        <a class="btn-whatsapp" href="https://wa.me/916205625070?text=Hello%20WINADDA%20Studio%20I%20Want%20to%20Know%20more.." target="_blank" rel="noopener"
-          onclick="if (typeof gtag === 'function') {
-            gtag('event', 'conversion', {
-                'send_to': 'AW-18657611850/1uTDCIOgyNcdEMqg0sBF',
-                'value': 1.0,
-                'currency': 'INR'
-            });
-        }">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7c0 5.45-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-          </svg>
-          Chat on WhatsApp
-        </a>
-        <a class="btn-outline" href="#services">View Services</a>
-      </div>
-    </div>
-
-    <!-- Services -->
-    <section id="services">
-      <div class="section-title">
-        <h2>Our Studio Services</h2>
-        <p>Clear deliverables and custom packages tailored to your project.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>Wedding & Events</h3>
-          <p>Candid photography, traditional coverage, and cinematic highlight films captured with professional lighting and audio gear.</p>
-          <a class="card-link" href="https://wa.me/916205625070?text=Hi%20WINADDA%20Studio,%20please%20share%20Wedding%20%26%20Event%20packages." target="_blank" rel="noopener">Get Quote on WhatsApp →</a>
-        </div>
-        <div class="card">
-          <h3>Portrait & Fashion</h3>
-          <p>Controlled indoor studio lighting, creative backdrops, and natural retouching for portfolios, brands, and personal shoots.</p>
-          <a class="card-link" href="https://wa.me/916205625070?text=Hi%20WINADDA%20Studio,%20please%20share%20Portrait%20%26%20Fashion%20shoot%20rates." target="_blank" rel="noopener">Get Quote on WhatsApp →</a>
-        </div>
-        <div class="card">
-          <h3>Product & Commercial</h3>
-          <p>High-resolution e-commerce photography, catalog images, and short promotional reels designed for online stores and ads.</p>
-          <a class="card-link" href="https://wa.me/916205625070?text=Hi%20WINADDA%20Studio,%20I%20need%20Product%20or%20Commercial%20shoot%20details." target="_blank" rel="noopener">Get Quote on WhatsApp →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about">
-      <div class="about-box">
-        <div>
-          <h2 style="margin-bottom: 1rem;">About WINADDA Studio</h2>
-          <p style="color: var(--muted); margin-bottom: 1rem;">
-            WINADDA Studio is an independent creative studio dedicated to delivering authentic, high-quality visual content. Every booking includes a clear written scope, agreed turnaround timeline, and dedicated editing support.
-          </p>
-          <p style="color: var(--muted);">
-            We operate strictly by appointment to ensure every client receives focused attention and consistent studio quality.
-          </p>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <strong>100%</strong>
-            <span>Original Work</span>
-          </div>
-          <div class="stat">
-            <strong>4K / RAW</strong>
-            <span>High-Res Delivery</span>
-          </div>
-          <div class="stat">
-            <strong>Clear</strong>
-            <span>Upfront Quotes</span>
-          </div>
-          <div class="stat">
-            <strong>Fast</strong>
-            <span>WhatsApp Support</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section (Essential for Google Ads Transparency) -->
-    <section id="contact">
-      <div class="section-title">
-        <h2>Contact & Studio Details</h2>
-        <p>Reach us directly during business hours or send a message on WhatsApp anytime.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-item">
-          <h4>Studio Address</h4>
-          <p>Main Road Basodih, Near Masjid, Koderma, Jharkhand, 815132, India</p>
-        </div>
-        <div class="contact-item">
-          <h4>Phone & WhatsApp</h4>
-          <p>+91 6205625070<br />(Direct call & WhatsApp)</p>
-        </div>
-        <div class="contact-item">
-          <h4>Email</h4>
-          <p>contact@WINADDA-studio.shop</p>
-        </div>
-        <div class="contact-item">
-          <h4>Business Hours</h4>
-          <p>Mon – Sat: 10:00 AM – 7:00 PM<br />Sunday: By Appointment</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer with Mandatory Policy Links -->
-  <footer>
-    <div class="footer-inner">
-      <div>© 2026 WINADDA Studio. All rights reserved.</div>
-      <div class="footer-links">
-        <button type="button" onclick="openModal('privacy')">Privacy Policy</button>
-        <button type="button" onclick="openModal('terms')">Terms & Conditions</button>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a class="floating-wa" href="https://wa.me/916205625070?text=Hello%20WINADDA%20Studio%20I%20Want%20to%20Know%20more.." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
-  onclick="if (typeof gtag === 'function') {
-            gtag('event', 'conversion', {
-                'send_to': 'AW-18657611850/1uTDCIOgyNcdEMqg0sBF',
-                'value': 1.0,
-                'currency': 'INR'
-            });
-        }"
-  >
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.38a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7c0 5.45-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
-
-  <!-- Privacy Policy Modal -->
-  <div id="privacy" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'privacy')">
-    <div class="modal">
-      <button class="close-btn" type="button" onclick="closeModal('privacy')">Close</button>
-      <h3>Privacy Policy</h3>
-      <p><strong>Effective Date:</strong> December 2026</p>
-      <p>WINADDA Studio respects your privacy. This policy explains how we handle information when you visit our website or contact us via WhatsApp, phone, or email.</p>
-      <ul>
-        <li><strong>Information Collected:</strong> We only receive contact details you voluntarily share when messaging us on WhatsApp, calling, or emailing (such as your name, phone number, and project details).</li>
-        <li><strong>How We Use It:</strong> To respond to inquiries, provide quotes, schedule sessions, and deliver requested creative services.</li>
-        <li><strong>Data Sharing:</strong> We do not sell, rent, or trade your personal information to third parties.</li>
-        <li><strong>Contact:</strong> For privacy requests, email contact@WINADDA-studio.shop.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Terms & Conditions Modal -->
-  <div id="terms" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'terms')">
-    <div class="modal">
-      <button class="close-btn" type="button" onclick="closeModal('terms')">Close</button>
-      <h3>Terms & Conditions</h3>
-      <p>By booking services with WINADDA Studio, you agree to the following general terms:</p>
-      <ul>
-        <li><strong>Bookings & Quotes:</strong> All project pricing, deliverables, and timelines are confirmed in writing before the shoot date.</li>
-        <li><strong>Rescheduling:</strong> Please notify us at least 48 hours in advance via WhatsApp or phone to reschedule a confirmed session.</li>
-        <li><strong>Deliverables:</strong> Final edited photos or videos are delivered within the mutually agreed timeframe after the shoot.</li>
-      </ul>
-    </div>
-  </div>
-
-  <script>
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-    function closeModalOnBackdrop(event, id) {
-      if (event.target.id === id) {
-        closeModal(id);
-      }
-    }
-  </script>
-</body>
-</html>
+<div class="wrap">
+<header><span class="brand">MARCO <small>TOYS</small></span><a href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20toys.%20Could%20you%20share%20options%20and%20prices%3F">WhatsApp us ↗</a></header>
+<main>
+<section class="hero">
+<div><h1>Little toys.<br><em>Big adventures.</em></h1>
+<p>Shopping for a little builder, puzzle solver or storyteller? Tell us their age and what they love to play.</p>
+<a class="button" href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20toys.%20Could%20you%20share%20options%20and%20prices%3F">Chat on WhatsApp ↗</a></div>
+<div class="scene" role="img" aria-label="A colourful wooden toy train carrying blocks under a golden sun">
+<span class="sun"></span><span class="hill"></span><span class="track"></span>
+<div class="train" aria-hidden="true"><i class="cab"></i><i class="roof"></i><i class="stack"></i><i class="engine"></i><i class="block"></i><i class="ball"></i><i class="cart"></i><b class="wheel"></b><b class="wheel w2"></b><b class="wheel w3"></b><b class="wheel w4"></b></div></div>
+</section>
+<section class="collection" aria-labelledby="ideas"><h2 id="ideas">What do they love?</h2>
+<div class="cards">
+<a class="card" href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20building%20toys.%20Could%20you%20share%20options%20and%20prices%3F"><span class="icon" aria-hidden="true">🧱</span><h3>Building things</h3><p>For little hands that turn a pile of blocks into a whole town.</p><u>Ask about building toys ↗</u></a>
+<a class="card" href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20puzzles.%20Could%20you%20share%20options%20and%20prices%3F"><span class="icon" aria-hidden="true">🧩</span><h3>Solving puzzles</h3><p>For the patient thinker hunting for that last corner piece.</p><u>Ask about puzzles ↗</u></a>
+<a class="card" href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20pretend%20play%20toys.%20Could%20you%20share%20options%20and%20prices%3F"><span class="icon" aria-hidden="true">🎭</span><h3>Playing pretend</h3><p>For the storyteller who turns a cardboard box into a rocket.</p><u>Ask about pretend play ↗</u></a>
+</div></section>
+</main>
+<footer><strong>MARCO Toys</strong><a href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20toys.%20Could%20you%20share%20options%20and%20prices%3F">WhatsApp +91 62990 80437 ↗</a></footer>
+</div>
+<a class="whatsapp-float" aria-label="Chat with MARCO Toys on WhatsApp" href="https://wa.me/916299080437?text=Hi%20MARCO%20Toys%21%20I%20want%20to%20know%20more%20about%20toys.%20Could%20you%20share%20options%20and%20prices%3F">
+  <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M4 28l1.8-6.3A12 12 0 1 1 10.4 26.5Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path fill="currentColor" d="M11 9.5q1-.4 1.6.4l1.4 3q.2.6-.3 1.2l-1 1.2q1.6 3 5 4.2l1.4-1.7q.4-.5 1-.2l3 1.5q.4.2.2 1.2c-.5 2.6-3.2 3.1-5.5 2.3-4.6-1.5-9-6.3-9-9.7q0-2.2 2.2-3.4Z"/>
+  </svg>
+</a>
+</body></html>
