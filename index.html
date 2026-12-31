@@ -61,10 +61,41 @@ footer {border-top:1px solid #c9c9af;font-size:15px;flex-wrap:wrap}
 footer {padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK9RTMBR"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18664336237"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'AW-18664336237');
+
+  function gtag_report_conversion(url) {
+    let redirected = false;
+    function redirect() {
+      if (!url || redirected) return;
+      redirected = true;
+      window.location.assign(url);
+    }
+    // Keep WhatsApp accessible if tracking is blocked.
+    if (url) setTimeout(redirect, 1000);
+    gtag('event', 'conversion', {
+      send_to: 'AW-18664336237/Q_QPCLP0v9kdEO3W7MNF',
+      value: 1.0,
+      currency: 'INR',
+      event_callback: redirect
+    });
+    return false;
+  }
+
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href^="https://wa.me/"]');
+    if (!link || event.defaultPrevented) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target === '_blank') {
+      gtag_report_conversion();
+      return;
+    }
+    event.preventDefault();
+    gtag_report_conversion(link.href);
+  });
 </script>
 </head>
 <body>
